@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.4] - Token and password files saved with a byte order mark are read
 
 - **Token and password files saved with a byte order mark are read:** a file written by an editor of Windows as "UTF-8 with BOM" kept the mark in front of the secret, so the credential was refused or could not be sent in a header. The mark is dropped now; a file in another encoding (UTF-16) is refused with a clear message.
 - **Files saved with a byte-order mark are indexed:** a JSON file with the mark that some Windows editors add was left out of the knowledge index without a word, and a Markdown file lost its first heading.
