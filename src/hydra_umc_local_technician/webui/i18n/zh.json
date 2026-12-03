@@ -5,6 +5,8 @@
   "language": "语言",
   "token_label": "访问令牌",
   "token_placeholder": "仅在服务器要求时才需要",
+  "token_show": "显示令牌",
+  "token_hide": "隐藏令牌",
   "read_only_note": "此页面只能读取。这里的任何操作都不会更改系统。",
   "list_heading": "条目",
   "detail_heading": "详情",

@@ -48,12 +48,22 @@
     });
   }
 
+  // The eye beside the token: shows what was typed and hides it again; its label says what the next press does.
+  function setEye() {
+    var shown = $("token").type === "text";
+    var label = t(shown ? "token_hide" : "token_show");
+    $("token-eye").setAttribute("aria-label", label);
+    $("token-eye").setAttribute("title", label);
+    $("token-eye").setAttribute("aria-pressed", shown ? "true" : "false");
+  }
+
   function applyStrings() {
     document.documentElement.lang = current_lang === "pt" ? "pt-PT" : current_lang;
     document.title = t("title");
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-placeholder]"), function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
     $("nav").setAttribute("aria-label", t("nav_label"));
+    setEye();
     renderNav();
     if (current) { renderList(); renderDetailPlaceholder(); }
   }
@@ -250,6 +260,7 @@
 
   // ---- start ---------------------------------------------------------------
   $("lang").addEventListener("change", function (e) { setLanguage(e.target.value); });
+  $("token-eye").addEventListener("click", function () { $("token").type = $("token").type === "password" ? "text" : "password"; setEye(); });
   $("token").addEventListener("change", function (e) { token = e.target.value.trim(); if (current) { openView(current); } });
   $("more").addEventListener("click", function () { loadPage(items.length); });
 

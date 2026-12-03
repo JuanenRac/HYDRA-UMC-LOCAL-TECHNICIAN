@@ -5,6 +5,8 @@
   "language": "Langue",
   "token_label": "Jeton d'accès",
   "token_placeholder": "Nécessaire seulement si le serveur en demande un",
+  "token_show": "Afficher le jeton",
+  "token_hide": "Masquer le jeton",
   "read_only_note": "Cette page ne peut que lire. Rien ici ne modifie le système.",
   "list_heading": "Éléments",
   "detail_heading": "Détail",
