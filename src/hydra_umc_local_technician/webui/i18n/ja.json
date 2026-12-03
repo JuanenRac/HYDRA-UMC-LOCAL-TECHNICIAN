@@ -5,6 +5,8 @@
   "language": "言語",
   "token_label": "アクセストークン",
   "token_placeholder": "サーバーが要求する場合のみ必要です",
+  "token_show": "トークンを表示",
+  "token_hide": "トークンを隠す",
   "read_only_note": "このページは読み取り専用です。ここからシステムは変更されません。",
   "list_heading": "項目",
   "detail_heading": "詳細",

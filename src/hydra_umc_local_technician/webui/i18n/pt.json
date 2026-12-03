@@ -5,6 +5,8 @@
   "language": "Idioma",
   "token_label": "Token de acesso",
   "token_placeholder": "Só é preciso quando o servidor o pede",
+  "token_show": "Mostrar o token",
+  "token_hide": "Ocultar o token",
   "read_only_note": "Esta página só pode ler. Nada aqui altera o sistema.",
   "list_heading": "Itens",
   "detail_heading": "Detalhe",

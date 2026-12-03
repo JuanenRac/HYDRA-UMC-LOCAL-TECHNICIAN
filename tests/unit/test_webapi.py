@@ -511,6 +511,19 @@ class EightLanguagesTests(unittest.TestCase):
         self.assertLessEqual(used, reference, sorted(used - reference))
         self.assertTrue({"title", "nav_tools", "count", "err_auth"} <= used)
 
+    def test_the_token_field_has_an_eye_in_every_language(self):
+        html = (WEBUI / "index.html").read_text(encoding="utf-8")
+        js = (WEBUI / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="token" type="password"', html)  # hidden at first
+        self.assertIn('id="token-eye"', html)
+        self.assertIn('$("token").type === "password" ? "text" : "password"', js)
+        locales = self._locales()
+        for code, table in locales.items():
+            for key in ("token_show", "token_hide"):
+                self.assertTrue(table.get(key), (code, key))
+                if code != "en":
+                    self.assertNotEqual(table[key], locales["en"][key], (code, key))
+
     def test_portuguese_is_the_european_variant(self):
         pt = self._locales()["pt"]
         self.assertEqual(pt["loading"], "A carregar…")
