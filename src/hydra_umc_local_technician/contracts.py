@@ -16,11 +16,11 @@ files field-for-field, not reinterpreted.
 """
 from __future__ import annotations
 
-import math
 from datetime import datetime
 from typing import Any
 
 from .policy.risk_levels import RiskLevel
+from hydra_umc_local_technician.finite import is_finite
 
 
 class ContractValidationError(ValueError):
@@ -129,7 +129,7 @@ def _validate_tool_result(payload: dict[str, Any]) -> None:
     # json.loads() accepts the bare "NaN"/"Infinity" tokens by default,
     # even though real JSON has no such literals) used to sail through
     # as "not negative" instead of being rejected.
-    if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not math.isfinite(duration) or duration < 0:
+    if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not is_finite(duration) or duration < 0:
         raise ContractValidationError("durationMs must be a finite, non-negative number")
     _require_string(payload, "toolVersion")
     error_code = payload.get("errorCode")
