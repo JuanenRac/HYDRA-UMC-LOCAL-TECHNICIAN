@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Tests of every refusal of the five contract validators, one damaged field at a time: schema version, arguments, risk level, status, output, duration, error code, signature, list entries, flags and the fields of the tested target.
+- Tests of the places where untrusted text may hide in a tool request (a key, a nested value, a list, a tuple, a set) and of the other refusals of the builder: an unregistered tool, a tool that is not implemented and a request that fails its own contract.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers.
