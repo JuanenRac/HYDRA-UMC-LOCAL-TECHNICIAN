@@ -103,7 +103,7 @@ class AssistantSettings:
     allow_remote: bool = False
     max_prompt_chars: int = 12_000
     max_response_chars: int = 8_000
-    temperature: float = 0.0
+    temperature: float | None = 0.0  # None (null in the file) = the field is not sent
     language: str = "en"
     system_prompt_file: str = ""
 
@@ -215,7 +215,7 @@ def parse_settings(raw: object) -> Settings:
         allow_plain_http=x.get("allowPlainHttp", False), allow_remote=x.get("allowRemote", False),
         max_prompt_chars=_number(x, "assistant", "maxPromptChars", 12_000, 500, 200_000, integer=True),
         max_response_chars=_number(x, "assistant", "maxResponseChars", 8_000, 200, 100_000, integer=True),
-        temperature=float(_number(x, "assistant", "temperature", 0.0, 0, 2, integer=False)),
+        temperature=None if x.get("temperature", 0.0) is None else float(_number(x, "assistant", "temperature", 0.0, 0, 2, integer=False)),
         language=_text(x, "assistant", "language", "en"),
         system_prompt_file=_text(x, "assistant", "systemPromptFile", "", absolute=True),
     )

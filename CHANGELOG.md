@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The open assistant works with the current Claude models through the OpenAI-compatible layer:** they refuse the `temperature` field, which was always sent. `assistant.temperature` can now be `null` to leave it out, and a 400 answer says so.
+- **An answer the model stopped at its own length limit is marked as cut** (and one with no text says why).
+- **More key formats pasted without a name are redacted** (Google, Stripe, SendGrid, GitLab, Hugging Face, npm, PyPI, Twilio, Telegram, Slack and Discord webhooks, Azure account keys, a password with no user in a URL and `-u user:password`), before the material is sent and in the answer.
+- **A material longer than the limit keeps its beginning and its end:** only the beginning was kept, so the error at the end of a long log was not sent.
+
 ### Added
 
 - Tests of every refusal of the five contract validators, one damaged field at a time: schema version, arguments, risk level, status, output, duration, error code, signature, list entries, flags and the fields of the tested target.
