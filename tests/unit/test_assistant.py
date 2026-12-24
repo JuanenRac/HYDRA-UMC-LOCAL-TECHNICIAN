@@ -195,6 +195,49 @@ class AskTests(unittest.TestCase):
         self.assertEqual(seen[1][3], 7.0)
         self.assertNotIn(KEY.encode(), seen[1][2])
 
+    def test_a_null_temperature_is_not_sent_and_a_400_says_how_to_leave_it_out(self):
+        parsed = parse_settings({"assistant": {"temperature": None}}).assistant
+        self.assertIsNone(parsed.temperature)
+        self.assertNotIn("temperature", assistant.build_request(settings(temperature=None), "e", "q"))
+        with self.assertRaisesRegex(assistant.AssistantError, "temperature to null"):
+            assistant.ask(settings(), "e", "q", {}, reply(status=400))
+        with self.assertRaises(assistant.AssistantError) as caught:
+            assistant.ask(settings(temperature=None), "e", "q", {}, reply(status=400))
+        self.assertNotIn("temperature", str(caught.exception))
+
+    def test_an_answer_the_model_stopped_at_its_length_limit_is_marked_as_cut(self):
+        def cut(content):
+            body = {"choices": [{"finish_reason": "length", "message": {"content": content}}]}
+            return lambda url, headers, sent, timeout: (200, json.dumps(body).encode())
+
+        answer = assistant.ask(settings(), "e", "q", {}, cut("half a"))
+        self.assertEqual((answer.text, answer.truncated), ("half a [cut]", True))
+        with self.assertRaisesRegex(assistant.AssistantError, "length limit"):
+            assistant.ask(settings(), "e", "q", {}, cut(""))
+
+    def test_a_google_api_key_without_a_name_is_redacted_both_ways(self):
+        key = "AI" + "za" + "x" * 35
+        sent = assistant.build_request(settings(), f"using key {key} here", f"is {key} safe?")
+        self.assertNotIn(key, json.dumps(sent))
+        answer = assistant.ask(settings(), "e", "q", {}, reply(f"the key {key} leaked"))
+        self.assertNotIn(key, answer.text)
+
+    def test_other_published_key_formats_without_a_name_are_redacted(self):
+        body = "Zz9Qq8Ww7Ee6Rr5Tt4Yy3Uu2Ii1Oo0Pp"
+        for text in ("sk_" + "live_" + body, "SG." + body[:22] + "." + body + body[:11], "gl" + "pat-" + body, "h" + "f_" + body, "np" + "m_" + body + "abcd",
+                     "https://hooks.slack.com/services/T0/B0/" + body, "AccountKey=" + body, "redis://:" + body + "@cache.invalid", "curl -u admin:" + body + " https://x.invalid"):
+            sent = assistant.build_request(settings(), f"found {text} here", "q")["messages"][1]["content"]
+            self.assertNotIn(body[:20], sent, text)
+            self.assertIn("here", sent)
+
+    def test_a_long_material_keeps_its_beginning_and_its_end(self):
+        material = "FIRST LINE\n" + "noise\n" * 5000 + "THE ERROR AT THE END"
+        sent = assistant.build_request(settings(max_prompt_chars=600), material, "q")["messages"][1]["content"]
+        self.assertIn("FIRST LINE", sent)
+        self.assertIn("THE ERROR AT THE END", sent)
+        self.assertIn("[cut: the material", sent)
+        self.assertLess(len(sent), 900)
+
     def test_a_bad_status_or_shape_is_an_error_not_an_answer(self):
         with self.assertRaisesRegex(assistant.AssistantError, "status 500"):
             assistant.ask(settings(), "e", "q", {}, reply(status=500))

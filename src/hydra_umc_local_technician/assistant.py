@@ -39,6 +39,22 @@ from .settings import AssistantSettings
 
 MIN_KEY_LENGTH = 8
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+# published key formats pasted without a name, which the shared redaction has no shape for
+_MORE_SHAPES = tuple(re.compile(shape) for shape in (
+    r"\bAIza[0-9A-Za-z_-]{35}",                                   # Google API key
+    r"\b[sr]k_live_[0-9A-Za-z]{20,200}",                          # Stripe
+    r"\bSG\.[0-9A-Za-z_-]{16,40}\.[0-9A-Za-z_-]{30,80}",          # SendGrid
+    r"\bglpat-[0-9A-Za-z_-]{20,200}",                             # GitLab
+    r"\bhf_[0-9A-Za-z]{30,200}",                                  # Hugging Face
+    r"\bnpm_[0-9A-Za-z]{36,200}",                                 # npm
+    r"\bpypi-[0-9A-Za-z_-]{40,500}",                              # PyPI
+    r"\bSK[0-9a-f]{32}\b",                                        # Twilio
+    r"\b[0-9]{8,10}:AA[0-9A-Za-z_-]{32,40}",                      # Telegram bot token
+    r"https://hooks\.slack\.com/services/[0-9A-Za-z_/]{20,200}",   # Slack webhook
+    r"https://(?:discord|discordapp)\.com/api/webhooks/[0-9]+/[0-9A-Za-z_-]+",
+))
+# the secret part only: an Azure account key, a password with no user in a URL, `-u user:password`
+_KEPT_PREFIX = re.compile(r"(AccountKey=)[0-9A-Za-z+/=]{20,200}|((?<![A-Za-z0-9+.-])[a-z][a-z0-9+.-]{0,39}://:)[^\s/@]{1,1024}(?=@)|((?<![A-Za-z0-9_-])(?:-u|--user)[ \t]+[^\s:]{1,128}:)\S+")
 DEFAULT_SYSTEM_PROMPT = (
     "You help a maintenance technician of an industrial machine read evidence. Answer in the language the user names. "
     "Say what the evidence shows, what is not shown by it and what a person could check next. You cannot run anything and "
@@ -72,6 +88,13 @@ def _is_loopback(host: str) -> bool:
         return ipaddress.ip_address(host).is_loopback
     except ValueError:
         return False
+
+
+def _redact(text: str) -> str:
+    text = redact_secrets(text)
+    for shape in _MORE_SHAPES:
+        text = shape.sub("[REDACTED]", text)
+    return _KEPT_PREFIX.sub(lambda m: (m.group(1) or m.group(2) or m.group(3)) + "[REDACTED]", text)
 
 
 def check_url(settings: AssistantSettings) -> None:
@@ -155,31 +178,39 @@ def build_request(settings: AssistantSettings, material: str, question: str) -> 
     """The JSON body sent to the endpoint: redacted, cut to the limit and with the language the settings name."""
     if not question.strip():
         raise AssistantError("a question is needed")
-    body = redact_secrets(material)
+    body = _redact(material)
     cut = len(body) > settings.max_prompt_chars
     if cut:
-        body = body[: settings.max_prompt_chars] + "\n[cut: the material was longer than the limit]"
-    user = f"Language of the answer: {LANGUAGE_NAMES[settings.language]}.\n\nQuestion: {redact_secrets(question.strip())}\n\nMaterial:\n{body}"
-    return {
+        head = settings.max_prompt_chars // 3      # the end of a log is where its error is: it keeps the larger part
+        body = body[:head] + "\n[cut: the material was longer than the limit]\n" + body[head - settings.max_prompt_chars :]
+    user = f"Language of the answer: {LANGUAGE_NAMES[settings.language]}.\n\nQuestion: {_redact(question.strip())}\n\nMaterial:\n{body}"
+    request: dict[str, Any] = {
         "model": settings.model,
         "messages": [{"role": "system", "content": system_prompt(settings)}, {"role": "user", "content": user}],
-        "temperature": settings.temperature,
         "stream": False,
     }
+    if settings.temperature is not None:  # null in the configuration: not sent, for the models that refuse the field
+        request["temperature"] = settings.temperature
+    return request
 
 
 def parse_answer(raw: bytes, settings: AssistantSettings) -> AssistantAnswer:
     try:
         reply = json.loads(raw.decode("utf-8"))
-        content = reply["choices"][0]["message"]["content"]
+        choice = reply["choices"][0]
+        content = choice["message"]["content"]
+        stopped_short = choice.get("finish_reason") == "length"
     except (ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
         raise AssistantError("the assistant endpoint answered in a shape that is not a chat completion") from error
     if not isinstance(content, str) or not content.strip():
-        raise AssistantError("the assistant endpoint answered with no text")
-    text = _CONTROL.sub("", redact_secrets(content)).strip()
+        why = ": the answer reached the length limit of the model before any text" if stopped_short else ""
+        raise AssistantError("the assistant endpoint answered with no text" + why)
+    text = _CONTROL.sub("", _redact(content)).strip()
     truncated = len(text) > settings.max_response_chars
     if truncated:
         text = text[: settings.max_response_chars] + " [cut]"
+    elif stopped_short:
+        truncated, text = True, text + " [cut]"
     return AssistantAnswer(text, settings.model, truncated)
 
 
@@ -201,5 +232,8 @@ def ask(
         headers["Authorization"] = f"Bearer {key}"
     status, raw = (transport or http_transport)(settings.url, headers, body, settings.timeout_seconds)
     if not 200 <= status < 300:
-        raise AssistantError(f"the assistant endpoint answered with status {status}")
+        hint = ""
+        if status == 400 and settings.temperature is not None:
+            hint = ' (some models refuse the "temperature" field: set assistant.temperature to null to leave it out)'
+        raise AssistantError(f"the assistant endpoint answered with status {status}{hint}")
     return parse_answer(raw, settings)
