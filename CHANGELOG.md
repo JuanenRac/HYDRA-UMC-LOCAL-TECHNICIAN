@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A declined answer of the chat endpoint is refused:** a reply with `finish_reason` `content_filter` was shown as advice when it held some text.
+- **`assistant ask` no longer fails when its output is redirected on Windows:** advice with characters outside the system code page (Japanese, Chinese, arrows) ended in an encoding error; it is now written as UTF-8 in that case.
+
 ## [0.2.7] - Wider secret redaction and assistant fixes
 
 ### Fixed

@@ -39,6 +39,15 @@ def _refuse(message: str) -> int:
     return EXIT_REFUSED
 
 
+def _print_any_language(text: str) -> None:
+    """`print`, also when the output cannot hold the characters (redirected output on Windows): then it is written as UTF-8."""
+    try:
+        print(text)
+    except UnicodeEncodeError:  # nothing was written: the text is encoded whole before it goes out
+        sys.stdout.flush()
+        sys.stdout.buffer.write((text + "\n").encode("utf-8"))
+
+
 def _read_json(path: str) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -199,7 +208,7 @@ def _cmd_assistant_ask(args: argparse.Namespace) -> int:
         Path(args.output).write_text(text + "\n", encoding="utf-8")
         print(f"ADVICE -> {args.output}")
     else:
-        print(text)
+        _print_any_language(text)
     return 0
 
 
