@@ -199,9 +199,12 @@ def parse_answer(raw: bytes, settings: AssistantSettings) -> AssistantAnswer:
         reply = json.loads(raw.decode("utf-8"))
         choice = reply["choices"][0]
         content = choice["message"]["content"]
-        stopped_short = choice.get("finish_reason") == "length"
+        finish = choice.get("finish_reason")
     except (ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
         raise AssistantError("the assistant endpoint answered in a shape that is not a chat completion") from error
+    if finish == "content_filter":  # whatever was written before the model stopped is not advice
+        raise AssistantError("the model declined to answer (finish_reason content_filter)")
+    stopped_short = finish == "length"
     if not isinstance(content, str) or not content.strip():
         why = ": the answer reached the length limit of the model before any text" if stopped_short else ""
         raise AssistantError("the assistant endpoint answered with no text" + why)

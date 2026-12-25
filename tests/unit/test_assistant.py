@@ -7,13 +7,15 @@
 import contextlib
 import io
 import json
+import sys
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
-from hydra_umc_local_technician import assistant, cli
+from hydra_umc_local_technician import assistant, cli, cli_extra
 from hydra_umc_local_technician.escalation.evidence import EvidenceAssemblyError, _checksum
 from hydra_umc_local_technician.settings import AssistantSettings, SettingsError, parse_settings
 
@@ -214,6 +216,18 @@ class AskTests(unittest.TestCase):
         self.assertEqual((answer.text, answer.truncated), ("half a [cut]", True))
         with self.assertRaisesRegex(assistant.AssistantError, "length limit"):
             assistant.ask(settings(), "e", "q", {}, cut(""))
+
+    def test_an_answer_the_model_declined_is_not_advice(self):
+        body = {"choices": [{"finish_reason": "content_filter", "message": {"content": "half an answer"}}]}
+        with self.assertRaisesRegex(assistant.AssistantError, "declined"):
+            assistant.ask(settings(), "e", "q", {}, lambda url, headers, sent, timeout: (200, json.dumps(body).encode()))
+
+    def test_advice_in_any_language_can_be_printed_to_a_narrow_output(self):
+        raw = io.BytesIO()
+        with mock.patch("sys.stdout", io.TextIOWrapper(raw, encoding="cp1252")):
+            cli_extra._print_any_language("\u6e29\u5ea6 82 \u2192 75")
+            sys.stdout.flush()
+            self.assertEqual(raw.getvalue().decode("utf-8").strip(), "\u6e29\u5ea6 82 \u2192 75")
 
     def test_a_google_api_key_without_a_name_is_redacted_both_ways(self):
         key = "AI" + "za" + "x" * 35
