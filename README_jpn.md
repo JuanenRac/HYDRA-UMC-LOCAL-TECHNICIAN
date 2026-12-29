@@ -34,7 +34,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロック、検証済みの動作コマンドはまだありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
+> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロックはまだありません。動作コマンドで実機が動いたのは 3D プリンターとピックアンドプレース機だけで(CNC やレーザーは未実施)、ここでの停止はいずれも安全機能ではありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
 
 ---
 
@@ -234,6 +234,28 @@ INVALID: tests/fixtures/tool_request.invalid.json (ToolRequest): ...
   エンジン、OBSERVEを超える実際のツール実行、HYDRA-UMC-SERVER との統合
   は、このリポジトリのどこにもまだ存在しません。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/tools.png" alt="ツール" width="100%">
+</p>
+
+<p align="center"><em>登録されたツールと、それぞれのリスクレベル。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/tool-results.png" alt="ツールの結果" width="100%">
+</p>
+
+<p align="center"><em>ツールが観測した内容と、各結果の根拠。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/proposals.png" alt="保守の提案" width="100%">
+</p>
+
+<p align="center"><em>根拠、手順、確認事項、元に戻す方法を含む保守の提案。人が確認します。</em></p>
+
 ## 🚀 クイックスタート
 
 Python 3.11 以上が必要です。
@@ -303,7 +325,7 @@ HYDRA-UMC-LOCAL-TECHNICIAN/
 ├── configs/                          設定例とランブック
 ├── docs/                             プロジェクトの文書
 ├── tools/                            プロジェクトのツールと CI の検査
-├── images/                           メディアとアプリアイコン
+├── images/                           README のバナーとスクリーンショット
 ├── .github/                          CI ワークフローと Issue テンプレート
 ├── build.sh / build.bat              venv + 編集可能インストール + コンパイルチェック + テスト
 ├── run.sh / run.bat                  実際のCLIコマンドを転送

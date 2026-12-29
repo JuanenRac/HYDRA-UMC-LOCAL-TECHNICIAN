@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem. Es gibt noch keinen Hardware-E-STOP-Pfad, keine von der Firmware durchgesetzten Grenzen oder Verriegelungen und keinen verifizierten Bewegungsbefehl; Firmware-Images werden mit CRC-32 und einer Ed25519-Signatur geprüft, und ein Release-Build verweigert die veröffentlichten Entwicklungsschlüssel (die URTC-Bootloader hinter dem Relais verwenden keinen gemeinsamen Schlüssel mehr: die Hauptplatine prüft einen Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel, und eine Erweiterungsplatine installiert ein Abbild nur, wenn die Hauptplatine ihr genau dieses Abbild bestätigt hat); TLS und gegenseitiges TLS sind optional und standardmäßig aus; noch keine eigene Platine wurde bestückt oder getestet. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich für die Sicherheit einer Person auf eine Aussage hier verlassen.
+> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem. Es gibt noch keinen Hardware-E-STOP-Pfad, keine von der Firmware durchgesetzten Grenzen oder Verriegelungen; Bewegungsbefehle haben echte Maschinen nur an einem 3D-Drucker und einem Bestückungsautomaten bewegt (nicht an einer CNC oder einem Laser), und kein Stopp hier ist eine Sicherheitsfunktion; Firmware-Images werden mit CRC-32 und einer Ed25519-Signatur geprüft, und ein Release-Build verweigert die veröffentlichten Entwicklungsschlüssel (die URTC-Bootloader hinter dem Relais verwenden keinen gemeinsamen Schlüssel mehr: die Hauptplatine prüft einen Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel, und eine Erweiterungsplatine installiert ein Abbild nur, wenn die Hauptplatine ihr genau dieses Abbild bestätigt hat); TLS und gegenseitiges TLS sind optional und standardmäßig aus; noch keine eigene Platine wurde bestückt oder getestet. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich für die Sicherheit einer Person auf eine Aussage hier verlassen.
 
 ---
 
@@ -257,6 +257,28 @@ reale Befehlsoberfläche.
   Inferenz-Engine, eine echte Werkzeugausführung oberhalb von OBSERVE
   oder eine Integration mit HYDRA-UMC-SERVER.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/tools.png" alt="Werkzeuge" width="100%">
+</p>
+
+<p align="center"><em>Die registrierten Werkzeuge, jedes mit seiner Risikostufe.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/tool-results.png" alt="Werkzeugergebnisse" width="100%">
+</p>
+
+<p align="center"><em>Was die Werkzeuge beobachtet haben, mit dem Beleg zu jedem Ergebnis.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/proposals.png" alt="Wartungsvorschlag" width="100%">
+</p>
+
+<p align="center"><em>Ein Wartungsvorschlag mit Belegen, Schritten, Prüfungen und Rückweg; ein Mensch bestätigt ihn.</em></p>
+
 ## 🚀 Schnellstart
 
 Benötigt Python 3.11 oder neuer.
@@ -328,7 +350,7 @@ HYDRA-UMC-LOCAL-TECHNICIAN/
 ├── configs/                          Beispielkonfiguration und Runbooks
 ├── docs/                             Dokumente des Projekts
 ├── tools/                            Projektwerkzeuge und CI-Prüfungen
-├── images/                           Medien und App-Icons
+├── images/                           README-Banner und Screenshots
 ├── .github/                          CI-Workflow und Issue-Vorlagen
 ├── build.sh / build.bat              venv + editierbare Installation + Prüfung + Tests
 ├── run.sh / run.bat                  Leitet einen realen CLI-Befehl weiter

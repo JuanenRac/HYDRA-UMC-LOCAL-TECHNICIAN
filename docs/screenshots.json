@@ -1,0 +1,73 @@
+{
+  "screens": [
+    {
+      "file": "tools.png",
+      "alt": {
+        "en": "Tools",
+        "es": "Herramientas",
+        "fr": "Outils",
+        "it": "Strumenti",
+        "de": "Werkzeuge",
+        "zh": "工具",
+        "ja": "ツール",
+        "pt": "Ferramentas"
+      },
+      "caption": {
+        "en": "The registered tools, each with its risk level.",
+        "es": "Las herramientas registradas, cada una con su nivel de riesgo.",
+        "fr": "Les outils enregistrés, chacun avec son niveau de risque.",
+        "it": "Gli strumenti registrati, ciascuno con il suo livello di rischio.",
+        "de": "Die registrierten Werkzeuge, jedes mit seiner Risikostufe.",
+        "zh": "已注册的工具，每个都带有风险级别。",
+        "ja": "登録されたツールと、それぞれのリスクレベル。",
+        "pt": "As ferramentas registadas, cada uma com o seu nível de risco."
+      }
+    },
+    {
+      "file": "tool-results.png",
+      "alt": {
+        "en": "Tool results",
+        "es": "Resultados de herramientas",
+        "fr": "Résultats des outils",
+        "it": "Risultati degli strumenti",
+        "de": "Werkzeugergebnisse",
+        "zh": "工具结果",
+        "ja": "ツールの結果",
+        "pt": "Resultados das ferramentas"
+      },
+      "caption": {
+        "en": "What the tools observed, with the evidence of each result.",
+        "es": "Lo que observaron las herramientas, con la evidencia de cada resultado.",
+        "fr": "Ce que les outils ont observé, avec la preuve de chaque résultat.",
+        "it": "Ciò che gli strumenti hanno osservato, con la prova di ogni risultato.",
+        "de": "Was die Werkzeuge beobachtet haben, mit dem Beleg zu jedem Ergebnis.",
+        "zh": "工具观察到的内容，以及每个结果的证据。",
+        "ja": "ツールが観測した内容と、各結果の根拠。",
+        "pt": "O que as ferramentas observaram, com a evidência de cada resultado."
+      }
+    },
+    {
+      "file": "proposals.png",
+      "alt": {
+        "en": "Maintenance proposal",
+        "es": "Propuesta de mantenimiento",
+        "fr": "Proposition de maintenance",
+        "it": "Proposta di manutenzione",
+        "de": "Wartungsvorschlag",
+        "zh": "维护建议",
+        "ja": "保守の提案",
+        "pt": "Proposta de manutenção"
+      },
+      "caption": {
+        "en": "A maintenance proposal with its evidence, steps, checks and way back; a person confirms it.",
+        "es": "Una propuesta de mantenimiento con su evidencia, pasos, comprobaciones y vuelta atrás; la confirma una persona.",
+        "fr": "Une proposition de maintenance avec ses preuves, étapes, vérifications et retour arrière ; une personne la confirme.",
+        "it": "Una proposta di manutenzione con prove, passi, controlli e ripristino; la conferma una persona.",
+        "de": "Ein Wartungsvorschlag mit Belegen, Schritten, Prüfungen und Rückweg; ein Mensch bestätigt ihn.",
+        "zh": "包含证据、步骤、检查和回退方法的维护建议，需要由人确认。",
+        "ja": "根拠、手順、確認事項、元に戻す方法を含む保守の提案。人が確認します。",
+        "pt": "Uma proposta de manutenção com evidências, passos, verificações e reversão; é uma pessoa que a confirma."
+      }
+    }
+  ]
+}
