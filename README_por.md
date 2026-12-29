@@ -34,7 +34,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware, nem um comando de movimento verificado; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
+> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware; os comandos de movimento só moveram máquinas reais numa impressora 3D e numa máquina pick and place (não numa CNC nem num laser), e nenhuma paragem aqui é uma função de segurança; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
 
 ---
 
@@ -238,6 +238,28 @@ O **HYDRA-UMC-LOCAL-TECHNICIAN** é o assistente de manutenção local do ecossi
   integração com o HYDRA-UMC-SERVER em lado nenhum deste repositório por
   enquanto.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/tools.png" alt="Ferramentas" width="100%">
+</p>
+
+<p align="center"><em>As ferramentas registadas, cada uma com o seu nível de risco.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/tool-results.png" alt="Resultados das ferramentas" width="100%">
+</p>
+
+<p align="center"><em>O que as ferramentas observaram, com a evidência de cada resultado.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/proposals.png" alt="Proposta de manutenção" width="100%">
+</p>
+
+<p align="center"><em>Uma proposta de manutenção com evidências, passos, verificações e reversão; é uma pessoa que a confirma.</em></p>
+
 ## 🚀 Início rápido
 
 Requer Python 3.11 ou superior.
@@ -306,7 +328,7 @@ HYDRA-UMC-LOCAL-TECHNICIAN/
 ├── configs/                          configuração de exemplo e runbooks
 ├── docs/                             documentos do projeto
 ├── tools/                            ferramentas do projeto e verificações da CI
-├── images/                           Multimédia e ícones da aplicação
+├── images/                           Banner e capturas do README
 ├── .github/                          fluxo de CI e modelos de problemas
 ├── build.sh / build.bat              venv + instalação editável + verificação de compilação + testes
 ├── run.sh / run.bat                  Reencaminha um comando real da CLI

@@ -371,24 +371,24 @@
         {
           "name": "images/",
           "desc": {
-            "en": "Media and app icons",
-            "es": "Medios e iconos de la app",
-            "de": "Medien und App-Icons",
-            "fr": "Médias et icônes de l'app",
-            "it": "Media e icone dell'app",
-            "ja": "メディアとアプリアイコン",
-            "zh": "媒体资源与应用图标",
-            "pt": "Multimédia e ícones da aplicação"
+            "en": "README banner and screenshots",
+            "es": "Banner y capturas del README",
+            "fr": "Bannière et captures du README",
+            "it": "Banner e schermate del README",
+            "de": "README-Banner und Screenshots",
+            "zh": "README 横幅和截图",
+            "ja": "README のバナーとスクリーンショット",
+            "pt": "Banner e capturas do README"
           },
           "tree_desc": {
-            "en": "Media and app icons",
-            "es": "Medios e iconos de la app",
-            "de": "Medien und App-Icons",
-            "fr": "Médias et icônes de l'app",
-            "it": "Media e icone dell'app",
-            "ja": "メディアとアプリアイコン",
-            "zh": "媒体资源与应用图标",
-            "pt": "Multimédia e ícones da aplicação"
+            "en": "README banner and screenshots",
+            "es": "Banner y capturas del README",
+            "fr": "Bannière et captures du README",
+            "it": "Banner e schermate del README",
+            "de": "README-Banner und Screenshots",
+            "zh": "README 横幅和截图",
+            "ja": "README のバナーとスクリーンショット",
+            "pt": "Banner e capturas do README"
           }
         },
         {

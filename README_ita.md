@@ -34,7 +34,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato. Non esiste ancora un percorso E-STOP hardware, né limiti o interblocchi imposti dal firmware, né un comando di movimento verificato; le immagini firmware sono controllate con CRC-32 e una firma Ed25519, e una compilazione di rilascio rifiuta le chiavi di sviluppo pubblicate (i bootloader di URTC dietro il relè non usano più una chiave condivisa: la scheda principale verifica un record Ed25519 rispetto a una tabella di chiavi pubbliche, e una scheda di espansione installa un'immagine solo se la scheda principale le ha confermato proprio quell'immagine); TLS e TLS reciproco sono opzionali e disattivati per impostazione predefinita; nessuna scheda propria è stata ancora assemblata o provata. Leggi la [base di sicurezza](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
+> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato. Non esiste ancora un percorso E-STOP hardware, né limiti o interblocchi imposti dal firmware; i comandi di movimento hanno mosso macchine reali solo su una stampante 3D e una macchina pick and place (non su una CNC né su un laser), e nessun arresto qui è una funzione di sicurezza; le immagini firmware sono controllate con CRC-32 e una firma Ed25519, e una compilazione di rilascio rifiuta le chiavi di sviluppo pubblicate (i bootloader di URTC dietro il relè non usano più una chiave condivisa: la scheda principale verifica un record Ed25519 rispetto a una tabella di chiavi pubbliche, e una scheda di espansione installa un'immagine solo se la scheda principale le ha confermato proprio quell'immagine); TLS e TLS reciproco sono opzionali e disattivati per impostazione predefinita; nessuna scheda propria è stata ancora assemblata o provata. Leggi la [base di sicurezza](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
 
 ---
 
@@ -244,6 +244,28 @@ per la superficie di comandi reale e completa.
   esecuzione di strumenti oltre OBSERVE, né un'integrazione con
   HYDRA-UMC-SERVER in nessuna parte di questo repository.
 
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/tools.png" alt="Strumenti" width="100%">
+</p>
+
+<p align="center"><em>Gli strumenti registrati, ciascuno con il suo livello di rischio.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/tool-results.png" alt="Risultati degli strumenti" width="100%">
+</p>
+
+<p align="center"><em>Ciò che gli strumenti hanno osservato, con la prova di ogni risultato.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/proposals.png" alt="Proposta di manutenzione" width="100%">
+</p>
+
+<p align="center"><em>Una proposta di manutenzione con prove, passi, controlli e ripristino; la conferma una persona.</em></p>
+
 ## 🚀 Avvio rapido
 
 Richiede Python 3.11 o successivo.
@@ -313,7 +335,7 @@ HYDRA-UMC-LOCAL-TECHNICIAN/
 ├── configs/                          configurazione di esempio e runbook
 ├── docs/                             documenti del progetto
 ├── tools/                            strumenti del progetto e controlli della CI
-├── images/                           Media e icone dell'app
+├── images/                           Banner e schermate del README
 ├── .github/                          workflow di CI e modelli di segnalazione
 ├── build.sh / build.bat              venv + installazione editabile + verifica + test
 ├── run.sh / run.bat                  Inoltra un comando CLI reale

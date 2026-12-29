@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Screenshots in the README, in the eight languages, and `tools/capture_screenshots.mjs`, which takes them from the web page with made-up data.
+
 ### Fixed
 
 - **A declined answer of the chat endpoint is refused:** a reply with `finish_reason` `content_filter` was shown as advice when it held some text.

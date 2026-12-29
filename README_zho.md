@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **安全与安防现状:**本生态系统不是经认证的安全系统。目前尚无硬件 E-STOP 通路,没有由固件强制执行的限位或联锁,也没有经过验证的运动指令;固件映像使用 CRC-32 和 Ed25519 签名校验,发布构建会拒绝已公开的开发密钥(中继之后的 URTC 引导程序不再使用共享密钥:主板用公钥表校验 Ed25519 记录,扩展板只有在主板确认了该确切映像之后才会安装它);TLS 与双向 TLS 均为可选项,默认关闭;自制电路板尚未组装或测试。在依赖此处任何说法来保障人身安全之前,请先阅读[安全基线](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)。
+> **安全与安防现状:**本生态系统不是经认证的安全系统。目前尚无硬件 E-STOP 通路,没有由固件强制执行的限位或联锁;运动指令仅在一台 3D 打印机和一台贴片机上驱动过真实机器(未在 CNC 或激光机上),这里的任何停止都不是安全功能;固件映像使用 CRC-32 和 Ed25519 签名校验,发布构建会拒绝已公开的开发密钥(中继之后的 URTC 引导程序不再使用共享密钥:主板用公钥表校验 Ed25519 记录,扩展板只有在主板确认了该确切映像之后才会安装它);TLS 与双向 TLS 均为可选项,默认关闭;自制电路板尚未组装或测试。在依赖此处任何说法来保障人身安全之前,请先阅读[安全基线](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)。
 
 ---
 
@@ -207,6 +207,28 @@ INVALID: tests/fixtures/tool_request.invalid.json (ToolRequest): ...
   都还不存在推理引擎、超出 OBSERVE 级别的真实工具执行,也没有与
   HYDRA-UMC-SERVER 的集成。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/tools.png" alt="工具" width="100%">
+</p>
+
+<p align="center"><em>已注册的工具，每个都带有风险级别。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/tool-results.png" alt="工具结果" width="100%">
+</p>
+
+<p align="center"><em>工具观察到的内容，以及每个结果的证据。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/proposals.png" alt="维护建议" width="100%">
+</p>
+
+<p align="center"><em>包含证据、步骤、检查和回退方法的维护建议，需要由人确认。</em></p>
+
 ## 🚀 快速开始
 
 需要 Python 3.11 或更高版本。
@@ -273,7 +295,7 @@ HYDRA-UMC-LOCAL-TECHNICIAN/
 ├── configs/                          示例配置与运行手册
 ├── docs/                             项目文档
 ├── tools/                            项目工具和 CI 检查
-├── images/                           媒体资源与应用图标
+├── images/                           README 横幅和截图
 ├── .github/                          CI 工作流和 Issue 模板
 ├── build.sh / build.bat              虚拟环境 + 可编辑安装 + 编译检查 + 测试
 ├── run.sh / run.bat                  转发一条真实的 CLI 命令
