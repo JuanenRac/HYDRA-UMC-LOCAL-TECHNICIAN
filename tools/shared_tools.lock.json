@@ -11,7 +11,7 @@
     "bump_manifest_version.py": "25cc896936eabf025810c2ee4cf81a250e6ef4a64b2d59c789859a7f2b913cb6",
     "src/hydra_umc_local_technician/knowledge/redaction.py": "d1f6a0d233d22fb76743999b93646bce287d2bc18fdb20b5ac226820c7548a57",
     "tests/redaction_vectors.json": "f8fa128589fe9e3ba7819832b6c7719758359b2ca5a9b8e030d4433c0ce3c002",
-    "tools/_doc_policy.py": "479d379fbd7020bdcaf1f6bbfd580f3c4be5134e2b072948e4249bb7e930abdb",
+    "tools/_doc_policy.py": "f52be8fb11b95299057cedf29475e09a136d76330de468f1dab32bcfc1e9b3d1",
     "tools/_readme_parity.py": "145dcf883df92b123e2644bbe717ced56b5d3ba96a6fdab4324395d17e1c86aa",
     "tools/build_test.py": "a94f109778a8b2d7b4628236af11c54b2b548b396d5564ae43349ec1ff35d4bc",
     "tools/ci_validate.py": "71e7923896de479b0ad8b412f0d601f44f77af15999cbd3b10425dc7f69d2412",
