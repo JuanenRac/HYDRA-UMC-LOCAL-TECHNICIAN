@@ -546,5 +546,18 @@ class EightLanguagesTests(unittest.TestCase):
             probe.doCleanups()
 
 
+class TokenHintFitsItsFieldTest(unittest.TestCase):
+    def test_the_field_is_wide_enough_for_the_longest_translation(self) -> None:
+        css = (WEBUI / "app.css").read_text(encoding="utf-8")
+        width = re.search(r"#token \{ width: (\d+)rem; \}", css)
+        assert width is not None, "the token field has no width of its own"
+        for path in sorted((WEBUI / "i18n").glob("*.json")):
+            hint = json.loads(path.read_text(encoding="utf-8"))["token_placeholder"]
+            # half an em per Latin letter, a whole em per wide (CJK) one, plus the padding of the field
+            needed = sum(1.0 if ord(char) > 0x2E7F else 0.5 for char in hint) + 1.5
+            self.assertLessEqual(needed, int(width.group(1)), path.name)
+        self.assertIn("input, #token { min-width: 0; width: 100%; }", css)
+
+
 if __name__ == "__main__":
     unittest.main()

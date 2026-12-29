@@ -45,6 +45,8 @@ h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
 .controls label { color: var(--muted); }
 select, input, button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; min-height: 2.5rem; }
 input { min-width: 14rem; max-width: 100%; }
+/* wide enough for the longest translation of the hint inside the field */
+#token { width: 27rem; }
 button { cursor: pointer; }
 .note { margin: 0; padding: 0.5rem 1rem; color: var(--muted); border-bottom: 1px solid var(--line); }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
@@ -67,6 +69,6 @@ main:focus { outline: none; }
 @media (max-width: 760px) {
   .panes { grid-template-columns: 1fr; }
   .top { align-items: flex-start; }
-  input { min-width: 0; width: 100%; }
+  input, #token { min-width: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
