@@ -16,6 +16,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The hint of the access token field is no longer cut:** the field of the web page is wide enough for the longest of the eight translations, and still takes the whole line on a narrow window.
 - **A declined answer of the chat endpoint is refused:** a reply with `finish_reason` `content_filter` was shown as advice when it held some text.
 - **`assistant ask` no longer fails when its output is redirected on Windows:** advice with characters outside the system code page (Japanese, Chinese, arrows) ended in an encoding error; it is now written as UTF-8 in that case.
 
