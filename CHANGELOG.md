@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.8] - Declined answers refused, Windows output fixed and screenshots
+
 ### Changed
 
 - The README files in the eight languages state the current number of automated tests, 546.
